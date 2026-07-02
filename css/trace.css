@@ -1,0 +1,737 @@
+.trace-graffiti-layer{
+  position:fixed;
+  inset:var(--header-h) 0 0 0;
+  z-index:6;
+  pointer-events:none;
+  overflow:hidden;
+  display:none;
+}
+
+body.error-red .trace-graffiti-layer{
+  display:block;
+}
+
+.trace-graffiti{
+  position:absolute;
+  max-width:min(340px, 46vw);
+  color:rgba(255,220,229,.88);
+  font-family:var(--font-title-kr);
+  font-weight:800;
+  line-height:1.45;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-shadow:
+    0 0 12px rgba(255,43,99,.55),
+    0 0 26px rgba(255,43,99,.20),
+    1px 1px 0 rgba(0,0,0,.55);
+  opacity:.82;
+  filter:blur(.08px);
+  mix-blend-mode:screen;
+  animation:traceGraffitiAppear .34s steps(3,end) both;
+}
+
+.trace-graffiti.trace-style-1{
+  color:rgba(255,151,181,.90);
+  font-family:var(--font-display);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+.trace-graffiti.trace-style-2{
+  color:rgba(196,239,255,.78);
+  font-weight:700;
+}
+
+.trace-graffiti.trace-style-3{
+  color:rgba(255,78,116,.86);
+  font-family:var(--font-mono);
+  letter-spacing:.02em;
+}
+
+.trace-graffiti.trace-style-4{
+  color:rgba(255,236,242,.82);
+  font-style:italic;
+}
+
+@keyframes traceGraffitiAppear{
+  0%{ opacity:0; transform:translateY(6px) scale(.96) rotate(var(--trace-rotate, 0deg)); filter:blur(2px); }
+  45%{ opacity:.95; filter:contrast(1.45) brightness(1.18); }
+  100%{ opacity:.82; transform:translateY(0) scale(1) rotate(var(--trace-rotate, 0deg)); filter:blur(.08px); }
+}
+
+.trace-dock{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:68;
+  pointer-events:none;
+}
+
+body.error-red .trace-dock{
+  display:block;
+}
+
+body.route-switch-lock .trace-dock,
+body.route-switch-lock .trace-graffiti-layer{
+  display:none !important;
+}
+
+.trace-tab{
+  pointer-events:auto;
+  position:fixed;
+  right:-1px;
+  top:calc(var(--header-h) + 42%);
+  width:34px;
+  min-height:108px;
+  border:1px solid rgba(255,43,99,.46);
+  border-right:0;
+  border-radius:16px 0 0 16px;
+  color:#ffdce5;
+  background:
+    linear-gradient(180deg, rgba(255,43,99,.18), rgba(8,0,8,.92)),
+    rgba(8,0,8,.90);
+  box-shadow:
+    0 0 18px rgba(255,43,99,.24),
+    inset 1px 0 0 rgba(255,255,255,.06);
+  cursor:pointer;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  font:900 11px/1 var(--font-display);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 7px;
+  transform:translateX(0);
+}
+
+.trace-tab:hover{
+  background:
+    linear-gradient(180deg, rgba(255,43,99,.30), rgba(8,0,8,.94)),
+    rgba(8,0,8,.94);
+  box-shadow:0 0 24px rgba(255,43,99,.34);
+}
+
+.trace-panel{
+  pointer-events:auto;
+  position:fixed;
+  right:12px;
+  top:calc(var(--header-h) + 16px);
+  width:min(370px, calc(100vw - 42px));
+  max-height:calc(100dvh - var(--header-h) - 34px);
+  transform:translateX(calc(100% + 28px));
+  transition:transform .22s cubic-bezier(.2,.8,.2,1);
+  border:1px solid rgba(255,43,99,.38);
+  border-radius:20px;
+  background:
+    radial-gradient(circle at top left, rgba(255,43,99,.13), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(37,208,255,.06), transparent 28%),
+    rgba(5,7,13,.96);
+  box-shadow:
+    0 22px 70px rgba(0,0,0,.56),
+    0 0 34px rgba(255,43,99,.14);
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+
+.trace-dock.open .trace-panel{
+  transform:translateX(0);
+}
+
+.trace-dock.open .trace-tab{
+  opacity:.72;
+}
+
+.trace-head{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:0 11px 0 15px;
+  border-bottom:1px solid rgba(255,43,99,.22);
+  background:rgba(0,0,0,.22);
+}
+
+.trace-head strong{
+  color:#fff1f5;
+  font:900 13px/1 var(--font-display);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+.trace-head span{
+  color:#ff9db7;
+  font:900 10px/1 var(--font-display);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.trace-close{
+  width:31px;
+  height:31px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,.12);
+  color:#ffdce5;
+  background:rgba(255,255,255,.04);
+  cursor:pointer;
+}
+
+.trace-body{
+  display:grid;
+  gap:11px;
+  padding:13px;
+}
+
+.trace-identity{
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:15px;
+  padding:10px 11px;
+  background:rgba(0,0,0,.22);
+  color:#ffc9d7;
+  font-size:12px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+
+.trace-write{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(255,43,99,.26);
+  border-radius:17px;
+  background:rgba(0,0,0,.26);
+  padding:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.trace-write input{
+  min-width:0;
+  border:0;
+  outline:0;
+  color:#fff3f7;
+  background:transparent;
+  padding:9px 9px;
+  font-size:14px;
+  line-height:1.4;
+}
+
+.trace-write input::placeholder{
+  color:rgba(255,220,229,.42);
+}
+
+.trace-send{
+  min-height:38px;
+  border:0;
+  border-radius:13px;
+  padding:0 13px;
+  cursor:pointer;
+  color:#150107;
+  background:linear-gradient(90deg, #ff2b63, #ff8aa6);
+  font:900 11px/1 var(--font-display);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  box-shadow:0 0 16px rgba(255,43,99,.20);
+}
+
+.trace-send:disabled,
+.trace-write input:disabled{
+  opacity:.46;
+  cursor:not-allowed;
+}
+
+.trace-status{
+  min-height:20px;
+  color:#ffb7c8;
+  font-size:12px;
+  line-height:1.55;
+}
+
+.trace-help{
+  color:rgba(255,220,229,.55);
+  font-size:11px;
+  line-height:1.6;
+  word-break:keep-all;
+}
+
+@media (max-width:720px){
+  .trace-graffiti-layer{
+    inset:54px 0 0 0;
+  }
+
+  .trace-graffiti{
+    max-width:56vw;
+    line-height:1.42;
+  }
+
+  .trace-tab{
+    top:calc(54px + 38%);
+    width:32px;
+    min-height:98px;
+    border-radius:15px 0 0 15px;
+    font-size:10px;
+  }
+
+  .trace-panel{
+    right:8px;
+    top:64px;
+    width:calc(100vw - 42px);
+    max-height:calc(100dvh - 78px);
+    border-radius:18px;
+  }
+
+  .trace-body{
+    padding:12px;
+    gap:10px;
+  }
+
+  .trace-write{
+    grid-template-columns:1fr;
+  }
+
+  .trace-send{
+    width:100%;
+    min-height:42px;
+  }
+}
+
+.trace-graffiti-layer{
+  display:none !important;
+}
+
+.trace-tab{
+  top:calc(var(--header-h) + 72px) !important;
+  width:46px !important;
+  min-height:186px !important;
+  padding:15px 9px !important;
+  border-radius:20px 0 0 20px !important;
+  font-size:12px !important;
+  letter-spacing:.18em !important;
+  background:
+    linear-gradient(180deg, rgba(255,43,99,.28), rgba(12,0,10,.96)) !important;
+  box-shadow:
+    0 0 20px rgba(255,43,99,.28),
+    inset 1px 0 0 rgba(255,255,255,.07) !important;
+}
+
+.trace-panel{
+  top:calc(var(--header-h) + 58px) !important;
+  right:12px !important;
+  width:min(520px, calc(100vw - 58px)) !important;
+  max-height:calc(100dvh - var(--header-h) - 78px) !important;
+  border-radius:22px !important;
+  background:
+    radial-gradient(circle at top left, rgba(255,43,99,.12), transparent 34%),
+    linear-gradient(180deg, rgba(11,5,13,.98), rgba(3,6,12,.97)) !important;
+}
+
+.trace-dock.open .trace-panel{
+  transform:translateX(0) !important;
+}
+
+.trace-head{
+  min-height:50px !important;
+  padding:0 12px 0 16px !important;
+}
+
+.trace-head strong{
+  font-size:13px !important;
+  letter-spacing:.13em !important;
+}
+
+.trace-head span{
+  margin-left:6px;
+  color:#ff9db7 !important;
+}
+
+.trace-body{
+  padding:14px !important;
+  gap:10px !important;
+}
+
+.trace-identity{
+  padding:9px 11px !important;
+  border-radius:15px !important;
+  font-size:11px !important;
+  color:rgba(255,214,225,.78) !important;
+}
+
+.trace-graffiti-board{
+  position:relative !important;
+  width:100% !important;
+  height:min(52vh, 480px) !important;
+  min-height:360px !important;
+  border:1px solid rgba(255,43,99,.36) !important;
+  border-radius:18px !important;
+  background:
+    linear-gradient(rgba(255,43,99,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,43,99,.045) 1px, transparent 1px),
+    radial-gradient(circle at 30% 18%, rgba(255,43,99,.08), transparent 30%),
+    radial-gradient(circle at 78% 74%, rgba(37,208,255,.035), transparent 24%),
+    rgba(2,5,10,.74) !important;
+  background-size:
+    34px 34px,
+    34px 34px,
+    100% 100%,
+    100% 100%,
+    100% 100% !important;
+  box-shadow:
+    inset 0 0 26px rgba(255,43,99,.055),
+    0 0 18px rgba(255,43,99,.08) !important;
+  overflow:hidden !important;
+  transform:none !important;
+}
+
+.trace-graffiti-board::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid rgba(255,255,255,.035);
+  border-radius:14px;
+  pointer-events:none;
+}
+
+.trace-graffiti-board::after{
+  content:"NOISE MEMO AREA";
+  position:absolute;
+  right:14px;
+  bottom:12px;
+  color:rgba(255,157,183,.16);
+  font:900 10px/1 var(--font-display);
+  letter-spacing:.14em;
+  pointer-events:none;
+}
+
+.trace-graffiti-board .trace-graffiti{
+  max-width:68% !important;
+  z-index:1;
+}
+
+.trace-write{
+  grid-template-columns:minmax(0,1fr) 74px !important;
+  gap:8px !important;
+  border-radius:17px !important;
+  padding:8px !important;
+  background:rgba(0,0,0,.30) !important;
+  border-color:rgba(255,43,99,.30) !important;
+}
+
+.trace-write input{
+  padding:10px 11px !important;
+  font-size:14px !important;
+}
+
+.trace-send{
+  min-height:40px !important;
+  border-radius:13px !important;
+  padding:0 12px !important;
+}
+
+.trace-status{
+  min-height:18px !important;
+  font-size:12px !important;
+}
+
+.trace-help{
+  display:none !important;
+}
+
+@media (max-width:720px){
+  .trace-tab{
+    top:88px !important;
+    width:38px !important;
+    min-height:150px !important;
+    padding:12px 8px !important;
+    border-radius:17px 0 0 17px !important;
+    font-size:10px !important;
+  }
+
+  .trace-panel{
+    top:64px !important;
+    right:8px !important;
+    width:calc(100vw - 42px) !important;
+    max-height:calc(100dvh - 78px) !important;
+    border-radius:18px !important;
+  }
+
+  .trace-body{
+    padding:12px !important;
+    gap:9px !important;
+  }
+
+  .trace-graffiti-board{
+    min-height:330px !important;
+    height:min(48dvh, 410px) !important;
+    border-radius:16px !important;
+    background-size:
+      28px 28px,
+      28px 28px,
+      100% 100%,
+      100% 100%,
+      100% 100% !important;
+  }
+
+  .trace-write{
+    grid-template-columns:1fr 68px !important;
+  }
+
+  .trace-send{
+    width:auto !important;
+    min-height:40px !important;
+  }
+
+  .trace-graffiti-board .trace-graffiti{
+    max-width:74% !important;
+  }
+}
+
+@media (max-width:420px){
+  .trace-panel{
+    width:calc(100vw - 34px) !important;
+    right:7px !important;
+  }
+
+  .trace-graffiti-board{
+    min-height:300px !important;
+    height:min(46dvh, 370px) !important;
+  }
+}
+
+.trace-list-board{
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-end !important;
+  gap:0 !important;
+  padding:10px !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  background:
+    linear-gradient(0deg, transparent calc(20% - 1px), rgba(255,255,255,.065) 20%, transparent calc(20% + 1px)),
+    linear-gradient(0deg, transparent calc(40% - 1px), rgba(255,255,255,.065) 40%, transparent calc(40% + 1px)),
+    linear-gradient(0deg, transparent calc(60% - 1px), rgba(255,255,255,.065) 60%, transparent calc(60% + 1px)),
+    linear-gradient(0deg, transparent calc(80% - 1px), rgba(255,255,255,.065) 80%, transparent calc(80% + 1px)),
+    linear-gradient(rgba(255,43,99,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,43,99,.035) 1px, transparent 1px),
+    radial-gradient(circle at 30% 18%, rgba(255,43,99,.08), transparent 30%),
+    rgba(2,5,10,.74) !important;
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    34px 34px,
+    34px 34px,
+    100% 100%,
+    100% 100% !important;
+}
+
+.trace-list-board::after{
+  content:"TRACE MEMO AREA" !important;
+  z-index:0 !important;
+}
+
+.trace-list-board .trace-graffiti{
+  position:relative !important;
+  left:auto !important;
+  top:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-height:54px !important;
+  margin:0 !important;
+  padding:13px 14px !important;
+  border-top:1px solid rgba(255,255,255,.08) !important;
+  border-bottom:1px solid rgba(255,43,99,.14) !important;
+  border-radius:0 !important;
+  background:
+    linear-gradient(90deg, rgba(255,43,99,.045), rgba(255,255,255,.018), transparent) !important;
+  color:rgba(255,220,229,.90) !important;
+  font-family:var(--font-title-kr) !important;
+  font-size:15px !important;
+  font-weight:800 !important;
+  line-height:1.62 !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  white-space:pre-wrap !important;
+  word-break:keep-all !important;
+  overflow-wrap:anywhere !important;
+  text-align:left !important;
+  opacity:.92 !important;
+  filter:none !important;
+  mix-blend-mode:screen !important;
+  transform:none !important;
+  text-shadow:
+    0 0 10px rgba(255,43,99,.45),
+    0 0 22px rgba(255,43,99,.16) !important;
+  animation:traceListItemIn .22s steps(3,end) both !important;
+  z-index:1 !important;
+}
+
+.trace-list-board .trace-graffiti:first-of-type{
+  margin-top:auto !important;
+}
+
+.trace-list-board .trace-graffiti.is-new{
+  background:
+    linear-gradient(90deg, rgba(255,43,99,.12), rgba(255,255,255,.026), transparent) !important;
+}
+
+@keyframes traceListItemIn{
+  0%{ opacity:0; transform:translateY(8px); filter:blur(2px); }
+  55%{ opacity:1; filter:contrast(1.25) brightness(1.1); }
+  100%{ opacity:.92; transform:translateY(0); filter:none; }
+}
+
+.trace-list-board::-webkit-scrollbar{
+  width:6px;
+}
+
+.trace-list-board::-webkit-scrollbar-thumb{
+  background:rgba(255,43,99,.26);
+  border-radius:999px;
+}
+
+@media (max-width:720px){
+  .trace-list-board{
+    padding:8px !important;
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      28px 28px,
+      28px 28px,
+      100% 100%,
+      100% 100% !important;
+  }
+
+  .trace-list-board .trace-graffiti{
+    min-height:50px !important;
+    padding:11px 12px !important;
+    font-size:14px !important;
+    line-height:1.58 !important;
+  }
+}
+
+.trace-list-board{
+  height:min(58vh, 560px) !important;
+  min-height:440px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-end !important;
+  gap:0 !important;
+  padding:12px !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  background:
+    linear-gradient(0deg, transparent calc(12.5% - 1px), rgba(255,255,255,.060) 12.5%, transparent calc(12.5% + 1px)),
+    linear-gradient(0deg, transparent calc(25% - 1px), rgba(255,255,255,.060) 25%, transparent calc(25% + 1px)),
+    linear-gradient(0deg, transparent calc(37.5% - 1px), rgba(255,255,255,.060) 37.5%, transparent calc(37.5% + 1px)),
+    linear-gradient(0deg, transparent calc(50% - 1px), rgba(255,255,255,.060) 50%, transparent calc(50% + 1px)),
+    linear-gradient(0deg, transparent calc(62.5% - 1px), rgba(255,255,255,.060) 62.5%, transparent calc(62.5% + 1px)),
+    linear-gradient(0deg, transparent calc(75% - 1px), rgba(255,255,255,.060) 75%, transparent calc(75% + 1px)),
+    linear-gradient(0deg, transparent calc(87.5% - 1px), rgba(255,255,255,.060) 87.5%, transparent calc(87.5% + 1px)),
+    linear-gradient(rgba(255,43,99,.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,43,99,.032) 1px, transparent 1px),
+    radial-gradient(circle at 30% 18%, rgba(255,43,99,.08), transparent 30%),
+    rgba(2,5,10,.74) !important;
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    34px 34px,
+    34px 34px,
+    100% 100%,
+    100% 100% !important;
+}
+
+.trace-list-board .trace-graffiti{
+  min-height:calc((100% - 2px) / 8) !important;
+  display:flex !important;
+  align-items:center !important;
+  padding:14px 16px !important;
+  border-top:1px solid rgba(255,255,255,.055) !important;
+  border-bottom:1px solid rgba(255,43,99,.115) !important;
+  background:
+    linear-gradient(90deg, rgba(255,43,99,.055), rgba(255,255,255,.018), transparent) !important;
+  font-size:15px !important;
+  line-height:1.62 !important;
+}
+
+.trace-list-board .trace-graffiti:first-of-type{
+  margin-top:auto !important;
+}
+
+.trace-list-board .trace-graffiti.is-new{
+  background:
+    linear-gradient(90deg, rgba(255,43,99,.14), rgba(255,255,255,.03), transparent) !important;
+}
+
+.trace-list-board::after{
+  content:"TRACE MEMO AREA" !important;
+  right:14px !important;
+  bottom:12px !important;
+}
+
+@media (max-width:720px){
+  .trace-list-board{
+    height:min(52dvh, 470px) !important;
+    min-height:390px !important;
+    padding:10px !important;
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      28px 28px,
+      28px 28px,
+      100% 100%,
+      100% 100% !important;
+  }
+
+  .trace-list-board .trace-graffiti{
+    min-height:calc((100% - 2px) / 8) !important;
+    padding:12px 13px !important;
+    font-size:14px !important;
+    line-height:1.58 !important;
+  }
+}
+
+@media (max-width:420px){
+  .trace-list-board{
+    height:min(50dvh, 430px) !important;
+    min-height:360px !important;
+  }
+}
+
+.trace-list-board,
+.trace-list-board *{
+  transform:none !important;
+  font-style:normal !important;
+}
+
+.trace-list-board .trace-graffiti,
+.trace-list-board .trace-graffiti.trace-style-1,
+.trace-list-board .trace-graffiti.trace-style-2,
+.trace-list-board .trace-graffiti.trace-style-3,
+.trace-list-board .trace-graffiti.trace-style-4{
+  transform:none !important;
+  font-style:normal !important;
+  rotate:0deg !important;
+  letter-spacing:-.01em !important;
+}
+
+.trace-list-board::before,
+.trace-list-board::after{
+  transform:none !important;
+}
